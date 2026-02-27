@@ -1,0 +1,11 @@
+wwwroot\css\app.css
+wwwroot\css\bootstrap\bootstrap.min.css
+wwwroot\css\bootstrap\bootstrap.min.css.map
+wwwroot\favicon.png
+wwwroot\icon-192.png
+wwwroot\images\pareja.jpg
+wwwroot\images\pareja2.jpg
+wwwroot\images\ultrasonido.jpg
+wwwroot\index.html
+wwwroot\sample-data\weather.json
+wwwroot\_redirects.txt

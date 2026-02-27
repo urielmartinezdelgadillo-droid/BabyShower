@@ -1,0 +1,359 @@
+﻿@page "/"
+@inject IJSRuntime JS
+@implements IDisposable
+
+<div class="invitation-wrapper">
+
+    <!-- Floating decorative elements -->
+    <div class="floaties">
+        <span class="floaty f1">🌸</span>
+        <span class="floaty f2">✨</span>
+        <span class="floaty f3">🍼</span>
+        <span class="floaty f4">🌷</span>
+        <span class="floaty f5">⭐</span>
+        <span class="floaty f6">🎀</span>
+        <span class="floaty f7">🌼</span>
+        <span class="floaty f8">💫</span>
+    </div>
+
+    <!-- ✨ HERO SECTION — rediseñado ✨ -->
+    <section class="hero-section">
+
+        
+
+        <!-- Badge superior -->
+        <div class="hero-badge-wrap">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                <span>Mi Baby Shower</span>
+                <span class="hero-badge-dot"></span>
+            </div>
+        </div>
+
+        <!-- Texto principal -->
+        <div class="hero-text-block">
+            <p class="hero-arriving">¡Celebremos juntos<br />la llegada de</p>
+
+            <!-- Nombre grande con corona -->
+            <div class="hero-name-wrap">
+                <span class="hero-crown">👑</span>
+                <h1 class="hero-name">Raquel</h1>
+                <div class="hero-name-underline"></div>
+            </div>
+
+            <p class="hero-subtitle-text">
+                Un momento lleno de amor<br />
+                para la mamá más bella,<br />
+                <span class="hero-subtitle-mom">Veronica</span> 🌸
+            </p>
+        </div>
+
+       
+
+    </section>
+
+    <!-- ✨ SAVE THE DATE ✨ -->
+    <section class="std-section">
+        <div class="std-card">
+            <div class="std-shimmer"></div>
+            <div class="std-top-label">
+                <span class="std-star">✦</span>
+                <span>Save the Date</span>
+                <span class="std-star">✦</span>
+            </div>
+            <div class="std-day-wrap">
+                <span class="std-day-num">14</span>
+                <div class="std-day-side">
+                    <span class="std-month">Marzo</span>
+                    <span class="std-year">2026</span>
+                </div>
+            </div>
+            <div class="std-divider">
+                <div class="std-divider-line"></div>
+                <span class="std-bow">🎀</span>
+                <div class="std-divider-line"></div>
+            </div>
+            <div class="std-info-row">
+                <div class="std-info-block">
+                    <span class="std-info-icon">🗓️</span>
+                    <span class="std-info-label">Día</span>
+                    <span class="std-info-value">Sábado</span>
+                </div>
+                <div class="std-info-sep"></div>
+                <div class="std-info-block">
+                    <span class="std-info-icon">🕓</span>
+                    <span class="std-info-label">Hora</span>
+                    <span class="std-info-value">4:30 PM</span>
+                </div>
+                <div class="std-info-sep"></div>
+                <div class="std-info-block">
+                    <span class="std-info-icon">📍</span>
+                    <span class="std-info-label">Lugar</span>
+                    <span class="std-info-value">Escobedo</span>
+                </div>
+            </div>
+            <span class="std-corner std-corner-tl">🌸</span>
+            <span class="std-corner std-corner-tr">🌸</span>
+            <span class="std-corner std-corner-bl">🌷</span>
+            <span class="std-corner std-corner-br">🌷</span>
+
+            <div class="evt-address-row">
+                <span class="evt-address-pin">📍</span>
+                <span class="evt-address-text">@Address</span>
+            </div>
+        </div>
+    </section>
+    <!-- COUNTDOWN -->
+    <section class="countdown-section">
+        <p class="countdown-label">Faltan...</p>
+        <div class="countdown-grid">
+            <div class="count-bubble">
+                <div class="count-num">@Days</div>
+                <div class="count-unit">Días</div>
+            </div>
+            <div class="count-dot">:</div>
+            <div class="count-bubble">
+                <div class="count-num">@Hours</div>
+                <div class="count-unit">Horas</div>
+            </div>
+            <div class="count-dot">:</div>
+            <div class="count-bubble">
+                <div class="count-num">@Minutes</div>
+                <div class="count-unit">Min</div>
+            </div>
+            <div class="count-dot">:</div>
+            <div class="count-bubble">
+                <div class="count-num">@Seconds</div>
+                <div class="count-unit">Seg</div>
+            </div>
+        </div>
+    </section>
+    <!-- ✨ PARENTS SECTION — con carrusel ✨ -->
+    <section class="parents-section">
+        <div class="parents-header">
+            <span class="parents-hearts">💛</span>
+            <span class="parents-label-text">Mis Papás</span>
+            <span class="parents-hearts">💛</span>
+        </div>
+
+        <div class="parents-card">
+
+            <!-- CARRUSEL -->
+            <div class="carousel-wrap">
+                <div class="carousel-track" id="carouselTrack">
+                    @foreach (var (photo, i) in CarouselPhotos.Select((p, i) => (p, i)))
+                    {
+                        <div class="carousel-slide @(i == CarouselIndex ? "active" : "")">
+                            <img src="@photo.Url" alt="@photo.Alt" />
+                        </div>
+                    }
+                </div>
+
+                <!-- Controles -->
+                @if (CarouselPhotos.Count > 1)
+                {
+                    <button class="carousel-btn carousel-prev" @onclick="PrevSlide">‹</button>
+                    <button class="carousel-btn carousel-next" @onclick="NextSlide">›</button>
+
+                    <!-- Dots -->
+                    <div class="carousel-dots">
+                        @for (int i = 0; i < CarouselPhotos.Count; i++)
+                        {
+                            int idx = i;
+                            <button class="carousel-dot @(i == CarouselIndex ? "active" : "")"
+                                    @onclick="() => GoToSlide(idx)"></button>
+                        }
+                    </div>
+                }
+
+                <!-- Petal corners -->
+                <span class="petal petal-tl">🌸</span>
+                <span class="petal petal-tr">🌸</span>
+            </div>
+
+            <div class="parents-names-row">
+                <div class="parent-block">
+                    <span class="parent-icon">👨</span>
+                    <span class="parent-name">Uriel</span>
+                </div>
+                <div class="parents-divider">
+                    <div class="divider-line"></div>
+                    <span class="divider-heart">♡</span>
+                    <div class="divider-line"></div>
+                </div>
+                <div class="parent-block">
+                    <span class="parent-icon">👩</span>
+                    <span class="parent-name">Vero</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <p class="parents-caption">Con todo el amor del mundo te esperamos,<br /><em>pequeña <strong>Raquel</strong> 🌸</em></p>
+
+   
+
+    <!-- DETAILS CARD — con foto del ultrasonido -->
+    <!-- FOTO ULTRASONIDO — solo foto + "¡Ya viene Raquel!" -->
+    <section class="evt-section">
+        <div class="evt-photo-only">
+            <div class="evt-photo-banner">
+                <img src="images/ultrasonido.jpg" alt="Ultrasonido de Raquel" class="evt-banner-img" />
+                <div class="evt-banner-overlay">
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✨ SECCIÓN INTERMEDIA: ¡Ya viene Raquel! ✨ -->
+    <section class="arrival-section">
+        <div class="arrival-header">
+            <span class="arrival-sparkle">✨</span>
+            <span class="arrival-label-text">¡Ya viene Raquel!</span>
+            <span class="arrival-sparkle">✨</span>
+        </div>
+    </section>
+
+    <!-- GIFT CARD -->
+    <section class="gift-section">
+        <div class="gift-card">
+            <div class="gift-shimmer"></div>
+            <div class="gift-header">
+                <span class="gift-star">✦</span>
+                <span class="gift-header-text">Un detallito con amor</span>
+                <span class="gift-star">✦</span>
+            </div>
+            <p class="gift-intro">Tu presencia es lo más importante,<br />pero si deseas consentirme...</p>
+            <div class="gift-options">
+                <div class="gift-option gift-opt-pink">
+                    <div class="gift-opt-icon-wrap">
+                        <span class="gift-opt-icon">🎁</span>
+                    </div>
+                    <span class="gift-opt-title">Regalito</span>
+                    <span class="gift-opt-desc">Lleno de amor para Raquel</span>
+                </div>
+                <div class="gift-or">
+                    <div class="gift-or-line"></div>
+                    <span class="gift-or-text">ó</span>
+                    <div class="gift-or-line"></div>
+                </div>
+                <div class="gift-option gift-opt-gold">
+                    <div class="gift-opt-icon-wrap">
+                        <span class="gift-opt-icon">💌</span>
+                    </div>
+                    <span class="gift-opt-title">Un sobrecito</span>
+                    <span class="gift-opt-desc">Con mucho cariño para el futuro de Raquel</span>
+                </div>
+            </div>
+            <p class="gift-footer-note">✨ Lo más valioso es tenerte aquí ✨</p>
+            <span class="gift-corner gift-corner-tl">🌼</span>
+            <span class="gift-corner gift-corner-tr">🌼</span>
+            <span class="gift-corner gift-corner-bl">⭐</span>
+            <span class="gift-corner gift-corner-br">⭐</span>
+        </div>
+    </section>
+
+    <!-- ACTION BUTTONS -->
+    <section class="actions-section">
+        <a class="action-btn btn-map" href="@MapsUrl" target="_blank">
+            <span class="btn-icon">📍</span>
+            <span>Ver ubicación</span>
+        </a>
+        <button class="action-btn btn-whatsapp" @onclick="OpenWhatsApp">
+            <span class="btn-icon">💬</span>
+            <span>Confirmar asistencia</span>
+        </button>
+    </section>
+
+    <footer class="footer">
+        <span>Hecho con</span> <span class="heart">❤️</span> <span>para este momento tan especial</span>
+    </footer>
+
+</div>
+
+@code {
+
+    // ===== 🎀 Datos del evento =====
+    string MomName = "Veronica";
+    string BabyNickname = "Raquel";
+    DateTime EventDateTimeLocal = new DateTime(2026, 03, 14, 16, 30, 00);
+    string EventDateText = "Sábado 14 de Marzo, 2026";
+    string EventTimeText = "4:30 PM";
+    string PlaceName = "Salón de Eventos";
+    string Address = "Unidad Industrial 403, La Unidad, General Escobedo.";
+    string MapsUrl = "https://maps.app.goo.gl/npgC6xd95ht4eUyGA";
+    string WhatsAppPhoneE164 = "5218182078528";
+
+    // ===== 📷 Carrusel de papás =====
+    // Agrega aquí todas las fotos que quieras mostrar en el carrusel
+    List<CarouselPhoto> CarouselPhotos = new()
+    {
+        new CarouselPhoto { Url = "images/pareja.jpg",      Alt = "Uriel y Vero en la playa" },
+         new CarouselPhoto { Url = "images/pareja2.jpg",  Alt = "Otra foto bonita" },
+        // new CarouselPhoto { Url = "images/pareja3.jpg",  Alt = "Una más" },
+    };
+
+    record CarouselPhoto { public string Url { get; init; } = ""; public string Alt { get; init; } = ""; }
+
+    int CarouselIndex = 0;
+    System.Timers.Timer? _carouselTimer;
+
+    void NextSlide()
+    {
+        CarouselIndex = (CarouselIndex + 1) % CarouselPhotos.Count;
+        InvokeAsync(StateHasChanged);
+    }
+
+    void PrevSlide()
+    {
+        CarouselIndex = (CarouselIndex - 1 + CarouselPhotos.Count) % CarouselPhotos.Count;
+        InvokeAsync(StateHasChanged);
+    }
+
+    void GoToSlide(int idx)
+    {
+        CarouselIndex = idx;
+        InvokeAsync(StateHasChanged);
+    }
+
+    // ===== Countdown =====
+    System.Timers.Timer? _timer;
+    int Days, Hours, Minutes, Seconds;
+
+    protected override void OnInitialized()
+    {
+        UpdateCountdown();
+        _timer = new System.Timers.Timer(1000);
+        _timer.Elapsed += (_, _) => { UpdateCountdown(); InvokeAsync(StateHasChanged); };
+        _timer.Start();
+
+        // Auto-avanzar carrusel cada 4 segundos (solo si hay más de 1 foto)
+        if (CarouselPhotos.Count > 1)
+        {
+            _carouselTimer = new System.Timers.Timer(4000);
+            _carouselTimer.Elapsed += (_, _) => NextSlide();
+            _carouselTimer.Start();
+        }
+    }
+
+    void UpdateCountdown()
+    {
+        var diff = EventDateTimeLocal - DateTime.Now;
+        if (diff.TotalSeconds < 0) diff = TimeSpan.Zero;
+        Days = diff.Days; Hours = diff.Hours; Minutes = diff.Minutes; Seconds = diff.Seconds;
+    }
+
+    async Task OpenWhatsApp()
+    {
+        var msg = $"¡Hola! Confirmo mi asistencia al Baby Shower de {MomName} el {EventDateText}  Mi nombre es: ";
+        var url = $"https://wa.me/{WhatsAppPhoneE164}?text={Uri.EscapeDataString(msg)}";
+        await JS.InvokeVoidAsync("open", url, "_blank");
+    }
+
+    public void Dispose()
+    {
+        _timer?.Dispose();
+        _carouselTimer?.Dispose();
+    }
+}
